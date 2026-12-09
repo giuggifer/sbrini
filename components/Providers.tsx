@@ -1,6 +1,7 @@
 "use client";
 
 import { APIProvider, useMapsLibrary } from "@vis.gl/react-google-maps";
+import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { googleMapsKey, hasGoogle } from "@/lib/config";
 import { placeLocation } from "@/lib/google";
@@ -123,8 +124,13 @@ function Login() {
   );
 }
 
+/** Pages anyone can open, signed in or not. */
+const PUBLIC_PATHS = ["/installa"];
+
 function Gate({ children }: { children: ReactNode }) {
   const { ready, needsLogin, error } = useData();
+  const path = usePathname();
+  if (PUBLIC_PATHS.includes(path)) return <>{children}</>;
   if (!ready) return <main className="page muted">Carico…</main>;
   if (needsLogin) return <Login />;
   return (
