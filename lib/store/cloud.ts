@@ -135,6 +135,10 @@ export const cloudStore: Store = {
     });
     if (error) throw new Error(error.message.includes("Signups not allowed") ? "Questa email non è stata invitata." : error.message);
   },
+  async verifyCode(email, code) {
+    const { error } = await supabase().auth.verifyOtp({ email, token: code.replace(/\D/g, ""), type: "email" });
+    if (error) throw new Error(/expired|invalid/i.test(error.message) ? "Codice sbagliato o scaduto: richiedine uno nuovo." : error.message);
+  },
   async signOut() {
     await supabase().auth.signOut();
   },

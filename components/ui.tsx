@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { SbIcon, type IconName } from "./icons";
+import { useSocial } from "./SocialProvider";
 import { MOOD_COLOR, PRICES, TIPS, TIP_COLOR, TYPE_COLORS } from "@/lib/config";
 import type { Price } from "@/lib/types";
 
@@ -92,7 +93,8 @@ export function TabBar() {
   const map = path === "/";
   const list = is("/lista");
   const totry = is("/lista", "provare");
-  const mine = is("/lista", "miei");
+  const chat = path.startsWith("/chat");
+  const { unread } = useSocial();
   return (
     <nav className="tabbar" aria-label="Sezioni">
       <Link href="/" className={map ? "on" : ""} aria-current={map ? "page" : undefined}>
@@ -110,9 +112,14 @@ export function TabBar() {
         <TabIcon name="heart" on={totry} />
         Da provare
       </Link>
-      <Link href="/lista?vista=miei" className={mine ? "on" : ""} aria-current={mine ? "page" : undefined}>
-        <TabIcon name="star" on={mine} />
-        I miei
+      <Link href="/chat" className={chat ? "on" : ""} aria-current={chat ? "page" : undefined} aria-label={unread ? `Chat, ${unread} non letti` : undefined} style={{ position: "relative" }}>
+        <TabIcon name="chat" on={chat} />
+        Chat
+        {unread > 0 && (
+          <span aria-hidden="true" style={{ position: "absolute", top: -4, right: 8, minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "#F2133C", color: "var(--paper)", border: "2px solid var(--ground)", fontSize: 11, fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            {unread > 9 ? "9+" : unread}
+          </span>
+        )}
       </Link>
     </nav>
   );

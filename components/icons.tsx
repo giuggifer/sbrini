@@ -11,6 +11,7 @@ const SHAPES = {
   list: "M6 4.2h12a2.3 2.3 0 0 1 2.3 2.3v11a2.3 2.3 0 0 1-2.3 2.3H6a2.3 2.3 0 0 1-2.3-2.3v-11A2.3 2.3 0 0 1 6 4.2z",
   search: "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z",
   mic: "M9 6.2a3 3 0 0 1 6 0v4.6a3 3 0 0 1-6 0z",
+  chat: "M6.5 4.5h11a3 3 0 0 1 3 3v6.5a3 3 0 0 1-3 3H11l-4.5 3.3v-3.3h0a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3z",
 } as const;
 
 const EXTRA: Partial<Record<keyof typeof SHAPES, string>> = {
@@ -18,6 +19,7 @@ const EXTRA: Partial<Record<keyof typeof SHAPES, string>> = {
   list: "M7.8 9.4h8.4M7.8 13.6h5.4",
   search: "M15.4 15.4l4.6 4.6",
   mic: "M5.6 10.8a6.4 6.4 0 0 0 12.8 0M12 17.4v3",
+  chat: "M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01",
 };
 
 /* Where the break in the outline sits, as a share of the outline's length. */
@@ -28,6 +30,7 @@ const GAP_AT: Record<keyof typeof SHAPES, number> = {
   list: 60,
   search: 40,
   mic: 30,
+  chat: 70,
 };
 
 export const ICON_FILLS: Record<keyof typeof SHAPES, string> = {
@@ -37,6 +40,7 @@ export const ICON_FILLS: Record<keyof typeof SHAPES, string> = {
   list: "#BFE8C9",
   search: "#FFD98A",
   mic: "#FFB3C1",
+  chat: "#C9B6FF",
 };
 
 export type IconName = keyof typeof SHAPES;

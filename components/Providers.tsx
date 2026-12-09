@@ -7,6 +7,7 @@ import { placeLocation } from "@/lib/google";
 import { store } from "@/lib/store";
 import { DataProvider, useData } from "./DataProvider";
 import { Logo } from "./Logo";
+import { SocialProvider } from "./SocialProvider";
 
 /** Google lets apps keep coordinates for 30 days: refresh the old ones quietly. */
 function CoordsRefresher() {
@@ -32,31 +33,38 @@ function CoordsRefresher() {
 }
 
 function Login() {
+  const { reload } = useData();
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState<"email" | "code">("email");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const run = async (fn: () => Promise<void>) => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await fn();
+    } catch (x) {
+      setErr(x instanceof Error ? x.message : String(x));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <main className="page" style={{ display: "flex", flexDirection: "column", gap: 18, paddingTop: 60 }}>
       <Logo size={60} />
       <p style={{ margin: 0, fontSize: 18, lineHeight: 1.4 }}>La mappa dei ristoranti tua e dei tuoi amici.</p>
-      {sent ? (
-        <div className="notice">Ti abbiamo mandato un link a {email}. Aprilo da questo telefono per entrare.</div>
-      ) : (
+      {step === "email" ? (
         <form
           style={{ display: "flex", flexDirection: "column", gap: 12 }}
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             e.preventDefault();
-            setBusy(true);
-            setErr(null);
-            try {
+            run(async () => {
               await store.signIn!(email.trim());
-              setSent(true);
-            } catch (x) {
-              setErr(x instanceof Error ? x.message : String(x));
-            } finally {
-              setBusy(false);
-            }
+              setStep("code");
+            });
           }}
         >
           <label className="field">
@@ -64,12 +72,51 @@ function Login() {
             <input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
           <button className="btn primary block" disabled={busy}>
-            {busy ? "Invio…" : "Mandami il link per entrare →"}
+            {busy ? "Invio…" : "Mandami il codice →"}
           </button>
           {err && <div className="error">{err}</div>}
           <p className="muted small" style={{ margin: 0 }}>
-            Sbrini è su invito: se non hai ricevuto l’invito, chiedilo a chi ti ha mandato qui.
+            Sbrini è su invito: se non hai ricevuto l’invito, chiedilo a chi ti ha mandato qui. Entri una volta e resti dentro.
           </p>
+        </form>
+      ) : (
+        <form
+          style={{ display: "flex", flexDirection: "column", gap: 12 }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            run(async () => {
+              await store.verifyCode!(email.trim(), code);
+              await reload();
+            });
+          }}
+        >
+          <label className="field">
+            <span className="label">Codice ricevuto a {email}</span>
+            <input
+              className="input"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9 ]*"
+              maxLength={9}
+              required
+              autoFocus
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              style={{ fontSize: 28, fontWeight: 800, letterSpacing: "0.3em", textAlign: "center", height: 64 }}
+            />
+          </label>
+          <button className="btn primary block" disabled={busy || code.replace(/\D/g, "").length < 6}>
+            {busy ? "Controllo…" : "Entra →"}
+          </button>
+          {err && <div className="error">{err}</div>}
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+            <button type="button" className="pill" onClick={() => { setStep("email"); setCode(""); setErr(null); }}>
+              ← Cambia email
+            </button>
+            <button type="button" className="pill dashed" disabled={busy} onClick={() => run(() => store.signIn!(email.trim()))}>
+              Rimanda il codice
+            </button>
+          </div>
         </form>
       )}
     </main>
@@ -96,11 +143,13 @@ export function Providers({ children }: { children: ReactNode }) {
   const inner = (
     <DataProvider>
       {hasGoogle && <CoordsRefresher />}
-      <div className="app">
-        <Suspense>
-          <Gate>{children}</Gate>
-        </Suspense>
-      </div>
+      <SocialProvider>
+        <div className="app">
+          <Suspense>
+            <Gate>{children}</Gate>
+          </Suspense>
+        </div>
+      </SocialProvider>
     </DataProvider>
   );
   return hasGoogle ? (

@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { useData } from "@/components/DataProvider";
 import { FilterBar } from "@/components/FilterBar";
 import { Logo } from "@/components/Logo";
+import { Avatar } from "@/components/Avatar";
+import { useSocial } from "@/components/SocialProvider";
 import { SbIcon } from "@/components/icons";
 import { MapView } from "@/components/maps/MapView";
 import { Cover } from "@/components/Photo";
@@ -16,6 +18,7 @@ import { formatScore } from "@/lib/score";
 
 export default function MapPage() {
   const { views, filters, setFilters, center, position, user } = useData();
+  const { me } = useSocial();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ lat: number; lng: number; n: number } | null>(null);
   const shown = useMemo(() => applyFilters(views, filters), [views, filters]);
@@ -46,8 +49,8 @@ export default function MapPage() {
         />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", pointerEvents: "auto" }}>
           <Logo size={32} />
-          <Link href="/lista?vista=miei" aria-label="Il tuo profilo" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--ink)", color: "var(--paper)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 800 }}>
-            {(user?.name ?? "S").slice(0, 1).toUpperCase()}
+          <Link href="/profilo" aria-label="Il tuo profilo" style={{ borderRadius: "50%" }}>
+            <Avatar profile={me} name={user?.name} size={44} />
           </Link>
         </div>
         <div style={{ display: "flex", gap: 8, pointerEvents: "auto" }}>

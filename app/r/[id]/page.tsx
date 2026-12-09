@@ -204,7 +204,7 @@ export default function RestaurantPage() {
           {others.map((e) => (
             <div key={e.userId} className="card" style={{ padding: "12px 14px", borderRadius: 18 }}>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
-                <span style={{ fontWeight: 700 }}>{e.userName}</span>
+                <Link href={`/u/${e.userId}`} style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>{e.userName}</Link>
                 {e.rating && <span className="dot">{"★".repeat(e.rating)}</span>}
               </div>
               <p style={{ margin: "4px 0 0", fontSize: 15, lineHeight: 1.4, whiteSpace: "pre-wrap" }}>{e.note}</p>

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo } from "react";
 import { useData } from "@/components/DataProvider";
 import { FilterBar } from "@/components/FilterBar";
 import { Cover } from "@/components/Photo";
@@ -22,6 +22,10 @@ const SORTS: { id: Sort; label: string; caption: string }[] = [
 export default function ListPage() {
   const vista = useSearchParams().get("vista");
   const { views, filters, sort, setSort, position, locate, user, reload } = useData();
+  const router = useRouter();
+  useEffect(() => {
+    if (vista === "miei") router.replace("/profilo");
+  }, [vista, router]);
 
   const effectiveSort: Sort = vista === "miei" ? "miei" : sort;
   const list = useMemo(() => {

@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { MILANO } from "@/lib/config";
+import { MILANO, hasCloud } from "@/lib/config";
+import { supabase } from "@/lib/store/cloud";
 import { EMPTY_FILTERS, type Filters, type Sort } from "@/lib/filters";
 import { distanceM, type LatLng } from "@/lib/geo";
 import { globalMean, popularity } from "@/lib/score";
@@ -81,6 +82,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     reload();
+  }, [reload]);
+
+  // Signing in or out (also in another tab) refreshes everything.
+  useEffect(() => {
+    if (!hasCloud) return;
+    const { data } = supabase().auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") reload();
+    });
+    return () => data.subscription.unsubscribe();
   }, [reload]);
 
   // Quietly pick up a position the user already allowed.

@@ -17,5 +17,6 @@ export interface Store {
   saveEntry(restaurantId: string, patch: EntryPatch): Promise<void>;
   uploadPhoto(file: Blob): Promise<string>;
   signIn?(email: string): Promise<void>;
+  verifyCode?(email: string, code: string): Promise<void>;
   signOut?(): Promise<void>;
 }
