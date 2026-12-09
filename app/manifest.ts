@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "La mappa dei tuoi ristoranti",
     start_url: "/",
     display: "standalone",
-    background_color: "#FCFCFC",
-    theme_color: "#FCFCFC",
+    background_color: "#FAF7F0",
+    theme_color: "#FAF7F0",
     lang: "it",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

@@ -98,7 +98,7 @@ export default function RestaurantPage() {
           aria-pressed={!!mine?.favorite}
           disabled={busy}
           onClick={() => save({ favorite: !mine?.favorite, status: mine?.status ?? "to_try" })}
-          style={{ position: "absolute", right: 16, top: "calc(16px + env(safe-area-inset-top))", background: mine?.favorite ? "var(--pink)" : "#fff" }}
+          style={{ position: "absolute", right: 16, top: "calc(16px + env(safe-area-inset-top))", background: mine?.favorite ? "var(--pink)" : "var(--paper)" }}
         >
           ♥
         </button>

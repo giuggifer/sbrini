@@ -12,7 +12,7 @@ export function markerStyle(v: RestaurantView, selected: boolean): { className: 
   const totry = !selected && v.mine?.status === "to_try" && v.score == null;
   return {
     className: "marker" + (selected ? " sel" : "") + (totry ? " totry" : ""),
-    background: selected ? "#FD004B" : totry ? "#FFFFFF" : colorFor(v.types),
+    background: selected ? "#FD004B" : totry ? "#FFFCF5" : colorFor(v.types),
   };
 }
 

@@ -289,7 +289,7 @@ export default function AddPage() {
           <div className="label" style={{ marginBottom: 6 }}>{searching ? "Cerco…" : hits.length ? "È uno di questi?" : "Nessun locale trovato"}</div>
           <div className="list">
             {hits.map((h) => (
-              <button key={h.placeId} type="button" onClick={() => choose(h)} className="card" style={{ textAlign: "left", padding: "10px 14px", borderRadius: 16, background: form.place?.placeId === h.placeId ? "var(--mint)" : "#fff", display: "flex", alignItems: "center", gap: 10 }}>
+              <button key={h.placeId} type="button" onClick={() => choose(h)} className="card" style={{ textAlign: "left", padding: "10px 14px", borderRadius: 16, background: form.place?.placeId === h.placeId ? "var(--mint)" : "var(--paper)", display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: "block", fontWeight: 800 }}>{h.name}</span>
                   <span className="muted small" style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{h.address}</span>

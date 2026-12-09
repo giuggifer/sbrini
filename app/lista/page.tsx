@@ -70,7 +70,7 @@ export default function ListPage() {
         </>
       )}
 
-      <div style={{ margin: "12px -20px 12px", padding: "0 20px" }}>
+      <div style={{ margin: "12px 0", ["--bleed" as string]: "20px" }}>
         <FilterBar />
       </div>
 

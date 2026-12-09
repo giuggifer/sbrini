@@ -42,7 +42,7 @@ export function Logo({ size = 30 }: { size?: number }) {
           <feComponentTransfer in="soft" result="shape">
             <feFuncA type="table" tableValues="0 0 1 1 1 1" />
           </feComponentTransfer>
-          <feFlood floodColor="#fff" />
+          <feFlood floodColor="#FFFCF5" />
           <feComposite in2="shape" operator="in" result="outline" />
           <feMerge>
             <feMergeNode in="outline" />
