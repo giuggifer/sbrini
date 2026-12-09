@@ -29,9 +29,23 @@ export default function MapPage() {
       </div>
 
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "calc(14px + env(safe-area-inset-top)) 16px 0", display: "flex", flexDirection: "column", gap: 10, pointerEvents: "none", zIndex: 10 }}>
+        {/* Frosted band behind search and filters, fading into the map. */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: "0 0 -28px 0",
+            zIndex: -1,
+            background: "rgba(250,247,240,0.55)",
+            backdropFilter: "blur(12px) saturate(0.9)",
+            WebkitBackdropFilter: "blur(12px) saturate(0.9)",
+            maskImage: "linear-gradient(to bottom, #000 calc(100% - 44px), transparent)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 44px), transparent)",
+          }}
+        />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", pointerEvents: "auto" }}>
           <Logo size={32} />
-          <Link href="/lista?vista=miei" aria-label="Il tuo profilo" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--purple)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 800 }}>
+          <Link href="/lista?vista=miei" aria-label="Il tuo profilo" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--ink)", color: "var(--paper)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 800 }}>
             {(user?.name ?? "S").slice(0, 1).toUpperCase()}
           </Link>
         </div>
@@ -54,9 +68,9 @@ export default function MapPage() {
               type="button"
               aria-label={speech.listening ? "Ferma dettatura" : "Cerca a voce"}
               onClick={speech.listening ? speech.stop : speech.start}
-              style={{ width: 50, height: 50, borderRadius: "50%", border: 0, background: speech.listening ? "var(--pink)" : "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}
+              style={{ width: 50, height: 50, borderRadius: "50%", background: speech.listening ? "var(--ink)" : "#F2133C", border: "2px solid var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}
             >
-              <MicIcon color={speech.listening ? "#111" : "#fff"} />
+              <MicIcon color={speech.listening ? "#F2133C" : "#111"} />
             </button>
           )}
         </div>

@@ -12,7 +12,7 @@ function HeartI() {
         style={{
           position: "absolute",
           left: "50%",
-          top: "0.07em",
+          top: "-0.04em",
           transform: "translateX(-50%)",
           fontSize: "0.4em",
           lineHeight: 1,
