@@ -6,6 +6,7 @@ import { googleMapsKey, hasGoogle } from "@/lib/config";
 import { placeLocation } from "@/lib/google";
 import { store } from "@/lib/store";
 import { DataProvider, useData } from "./DataProvider";
+import { Logo } from "./Logo";
 
 /** Google lets apps keep coordinates for 30 days: refresh the old ones quietly. */
 function CoordsRefresher() {
@@ -37,9 +38,7 @@ function Login() {
   const [busy, setBusy] = useState(false);
   return (
     <main className="page" style={{ display: "flex", flexDirection: "column", gap: 18, paddingTop: 60 }}>
-      <div style={{ fontSize: 56, fontWeight: 900, letterSpacing: "-0.04em" }}>
-        Sbrini<span className="dot">.</span>
-      </div>
+      <Logo size={60} />
       <p style={{ margin: 0, fontSize: 18, lineHeight: 1.4 }}>La mappa dei ristoranti tua e dei tuoi amici.</p>
       {sent ? (
         <div className="notice">Ti abbiamo mandato un link a {email}. Aprilo da questo telefono per entrare.</div>

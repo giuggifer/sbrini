@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useData } from "@/components/DataProvider";
 import { FilterBar } from "@/components/FilterBar";
+import { Logo } from "@/components/Logo";
 import { MapView } from "@/components/maps/MapView";
 import { Cover } from "@/components/Photo";
 import { MicIcon, MoodTag, TabBar, TypeTag, priceLabel } from "@/components/ui";
@@ -28,9 +29,7 @@ export default function MapPage() {
 
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "calc(14px + env(safe-area-inset-top)) 16px 0", display: "flex", flexDirection: "column", gap: 10, pointerEvents: "none" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", pointerEvents: "auto" }}>
-          <div style={{ fontSize: 30, fontWeight: 900, letterSpacing: "-0.03em", textShadow: "0 0 12px rgba(242,241,238,0.9)" }}>
-            Sbrini<span className="dot">.</span>
-          </div>
+          <Logo size={32} />
           <Link href="/lista?vista=miei" aria-label="Il tuo profilo" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--purple)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 800 }}>
             {(user?.name ?? "S").slice(0, 1).toUpperCase()}
           </Link>
