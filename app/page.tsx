@@ -23,11 +23,12 @@ export default function MapPage() {
 
   return (
     <div style={{ position: "fixed", inset: 0, maxWidth: 520, margin: "0 auto", background: "var(--sand)" }}>
-      <div style={{ position: "absolute", inset: 0 }}>
+      {/* Own stacking layer: pins never rise above the header or cards. */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0, isolation: "isolate" }}>
         <MapView views={shown} selectedId={selectedId} onSelect={setSelectedId} center={center} me={position} focus={focus} />
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "calc(14px + env(safe-area-inset-top)) 16px 0", display: "flex", flexDirection: "column", gap: 10, pointerEvents: "none" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "calc(14px + env(safe-area-inset-top)) 16px 0", display: "flex", flexDirection: "column", gap: 10, pointerEvents: "none", zIndex: 10 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", pointerEvents: "auto" }}>
           <Logo size={32} />
           <Link href="/lista?vista=miei" aria-label="Il tuo profilo" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--purple)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 800 }}>
@@ -69,13 +70,13 @@ export default function MapPage() {
         className="iconbtn"
         aria-label="Centra sulla mia posizione"
         onClick={() => position && setFocus({ ...position, n: Date.now() })}
-        style={{ position: "absolute", right: 16, bottom: selected ? 250 : 104, display: position ? "inline-flex" : "none" }}
+        style={{ position: "absolute", zIndex: 5, right: 16, bottom: selected ? 250 : 104, display: position ? "inline-flex" : "none" }}
       >
         ↗
       </button>
 
       {views.length === 0 && (
-        <div className="card pop" style={{ position: "absolute", left: 14, right: 14, bottom: 104, padding: 16 }}>
+        <div className="card pop" style={{ position: "absolute", zIndex: 5, left: 14, right: 14, bottom: 104, padding: 16 }}>
           <div className="h2">La tua mappa è vuota</div>
           <p style={{ margin: "6px 0 12px", lineHeight: 1.4 }}>Aggiungi il primo ristorante: a voce, dal posto in cui sei o cercandolo per nome.</p>
           <Link href="/aggiungi" className="btn primary block">
@@ -85,7 +86,7 @@ export default function MapPage() {
       )}
 
       {views.length > 0 && shown.length === 0 && (
-        <div className="card" style={{ position: "absolute", left: 14, right: 14, bottom: 104, padding: 14, display: "flex", alignItems: "center", gap: 10 }}>
+        <div className="card" style={{ position: "absolute", zIndex: 5, left: 14, right: 14, bottom: 104, padding: 14, display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ flex: 1 }}>Nessun ristorante con questi filtri.</span>
           <button type="button" className="pill on" onClick={() => setFilters({ q: "", zone: null, prices: [], types: [], moods: [], nearMe: false })}>
             Azzera
@@ -94,7 +95,7 @@ export default function MapPage() {
       )}
 
       {selected && (
-        <Link href={`/r/${selected.id}`} className="card pop" style={{ position: "absolute", left: 14, right: 14, bottom: 102, display: "flex", gap: 14, padding: 12, borderRadius: 26 }}>
+        <Link href={`/r/${selected.id}`} className="card pop" style={{ position: "absolute", zIndex: 5, left: 14, right: 14, bottom: 102, display: "flex", gap: 14, padding: 12, borderRadius: 26 }}>
           <Cover r={selected} size={96} radius={18} google />
           <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05 }}>{selected.name}</div>
