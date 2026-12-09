@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { MOODS, PRICES, TYPES } from "@/lib/config";
+import { MOODS, PRICES, TIPS, TYPES } from "@/lib/config";
 import { ZONES } from "@/lib/zones";
 import { useData } from "./DataProvider";
 
@@ -41,7 +41,7 @@ export function FilterBar() {
         {chip(f.zone ? f.zone : "Zona ⌄", !!f.zone, () => setOpen("zona"))}
         {chip(f.prices.length ? f.prices.map((p) => PRICES[p - 1].label).join(" ") : "€ ⌄", f.prices.length > 0, () => setOpen("prezzo"))}
         {chip(f.types.length ? f.types.join(", ") : "Tipo ⌄", f.types.length > 0, () => setOpen("tipo"))}
-        {chip(f.moods.length ? f.moods.join(", ") : "Atmosfera ⌄", f.moods.length > 0, () => setOpen("atmosfera"))}
+        {chip(f.moods.length ? f.moods.join(", ") : "Atmosfera e tips ⌄", f.moods.length > 0, () => setOpen("atmosfera"))}
       </div>
       {locError && <div className="error" style={{ marginTop: 6 }}>Posizione non disponibile: controlla i permessi del browser.</div>}
 
@@ -51,7 +51,7 @@ export function FilterBar() {
           <div className="sheet" role="dialog" aria-modal="true" aria-label="Filtri">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
               <h2 className="h2" style={{ textTransform: "capitalize" }}>
-                {open}
+                {open === "atmosfera" ? "Atmosfera e tips" : open}
               </h2>
               <button type="button" className="iconbtn" aria-label="Chiudi" onClick={() => setOpen(null)}>
                 ✕
@@ -78,6 +78,17 @@ export function FilterBar() {
                 ))}
               {open === "atmosfera" &&
                 MOODS.map((m) => (
+                  <button key={m} type="button" className={"pill" + (f.moods.includes(m) ? " on" : "")} onClick={() => setFilters({ ...f, moods: toggle(f.moods, m) })}>
+                    {m}
+                  </button>
+                ))}
+              {open === "atmosfera" && (
+                <div className="label" style={{ width: "100%", margin: "10px 0 2px" }}>
+                  Tips
+                </div>
+              )}
+              {open === "atmosfera" &&
+                TIPS.map((m) => (
                   <button key={m} type="button" className={"pill" + (f.moods.includes(m) ? " on" : "")} onClick={() => setFilters({ ...f, moods: toggle(f.moods, m) })}>
                     {m}
                   </button>

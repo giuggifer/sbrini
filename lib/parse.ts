@@ -67,6 +67,8 @@ const TYPE_WORDS: Record<string, string[]> = {
   Vegetariano: ["vegetariano", "vegano", "vegan", "veg"],
   Bistrot: ["bistrot", "bistro"],
   Enoteca: ["enoteca", "wine bar", "vineria", "vini naturali"],
+  Hamburger: ["hamburger", "burger", "smash burger", "hamburgeria"],
+  "Street food": ["street food", "panino", "panini", "kebab", "arancini", "friggitoria"],
 };
 
 const MOOD_WORDS: Record<string, string[]> = {
@@ -76,8 +78,18 @@ const MOOD_WORDS: Record<string, string[]> = {
   Informale: ["informale", "casual", "alla buona", "easy", "semplice"],
   "D'altri tempi": ["d'altri tempi", "altri tempi", "vecchia milano", "storico", "tradizionale", "retro"],
   "Di design": ["di design", "design", "moderno", "moderna"],
-  "All'aperto": ["all'aperto", "aperto", "dehors", "giardino", "terrazza", "fuori"],
+  "All'aperto": ["all'aperto", "tavoli fuori", "dehors", "giardino", "terrazza"],
   "Da pranzo di lavoro": ["pranzo di lavoro", "business", "lavoro"],
+  "Adatto ai bambini": ["bambini", "bimbi", "per famiglie", "con i figli"],
+  "Aperto la domenica": ["aperto la domenica", "aperto di domenica", "anche la domenica"],
+  Brunch: ["brunch"],
+  Colazione: ["colazione", "colazioni"],
+  "Pranzo veloce": ["pranzo veloce", "pausa pranzo"],
+  "Cucina aperta dopo le 22": ["cucina aperta tardi", "aperto tardi", "dopo le 22", "fino a tardi", "dopo mezzanotte"],
+  "Take away": ["take away", "da asporto", "asporto"],
+  "Consegna a domicilio": ["consegna a domicilio", "delivery", "a domicilio"],
+  Parcheggio: ["parcheggio"],
+  "Fuori porta": ["fuori porta", "fuoriporta", "fuori milano", "gita"],
 };
 
 function hasWord(text: string, word: string) {

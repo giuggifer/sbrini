@@ -19,6 +19,8 @@ export const TYPES = [
   "Vegetariano",
   "Bistrot",
   "Enoteca",
+  "Hamburger",
+  "Street food",
 ] as const;
 
 export const MOODS = [
@@ -30,6 +32,20 @@ export const MOODS = [
   "Di design",
   "All'aperto",
   "Da pranzo di lavoro",
+] as const;
+
+/** Practical tips, shown with the atmosphere and saved in the same list. */
+export const TIPS = [
+  "Adatto ai bambini",
+  "Aperto la domenica",
+  "Brunch",
+  "Colazione",
+  "Pranzo veloce",
+  "Cucina aperta dopo le 22",
+  "Take away",
+  "Consegna a domicilio",
+  "Parcheggio",
+  "Fuori porta",
 ] as const;
 
 export const PRICES = [
@@ -51,6 +67,9 @@ export const TYPE_COLORS: Record<string, string> = {
   Vegetariano: "#00AE70",
   Bistrot: "#FFC2D4",
   Enoteca: "#C9B6FF",
+  Hamburger: "#FB8400",
+  "Street food": "#FFB23E",
 };
 
 export const MOOD_COLOR = "#FFC2D4";
+export const TIP_COLOR = "#D4F0DC";

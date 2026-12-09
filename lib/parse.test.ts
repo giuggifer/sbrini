@@ -56,3 +56,11 @@ test("popularity weights the number of votes", () => {
   assert.equal(twenty.toFixed(2), "4.30");
   assert.equal(popularity([], 3.5), null);
 });
+
+test("tips from Zero", () => {
+  const p = parseDictation("Burgez a Isola, smash burger, take away, aperto la domenica, 15 euro");
+  assert.deepEqual(p.types, ["Hamburger"]);
+  assert.ok(p.moods.includes("Take away"));
+  assert.ok(p.moods.includes("Aperto la domenica"));
+  assert.equal(p.price, 1);
+});

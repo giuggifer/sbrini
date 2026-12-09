@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { MOOD_COLOR, PRICES, TYPE_COLORS } from "@/lib/config";
+import { MOOD_COLOR, PRICES, TIPS, TIP_COLOR, TYPE_COLORS } from "@/lib/config";
 import type { Price } from "@/lib/types";
 
 export function priceLabel(p: Price | null): string {
@@ -19,7 +19,7 @@ export function TypeTag({ name }: { name: string }) {
 
 export function MoodTag({ name }: { name: string }) {
   return (
-    <span className="tag" style={{ background: MOOD_COLOR }}>
+    <span className="tag" style={{ background: (TIPS as readonly string[]).includes(name) ? TIP_COLOR : MOOD_COLOR }}>
       {name}
     </span>
   );

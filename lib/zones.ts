@@ -31,6 +31,7 @@ export const ZONES: { name: string; lat: number; lng: number; aliases?: string[]
   { name: "Bicocca", lat: 45.518, lng: 9.213 },
   { name: "Bocconi", lat: 45.448, lng: 9.19 },
   { name: "Corvetto", lat: 45.438, lng: 9.223 },
+  { name: "Barona", lat: 45.435, lng: 9.163 },
   { name: "Porta Vittoria", lat: 45.461, lng: 9.214, aliases: ["XXII marzo", "ventidue marzo"] },
 ];
 

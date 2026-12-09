@@ -8,7 +8,7 @@ import { useData } from "@/components/DataProvider";
 import { useGooglePhotos } from "@/components/Photo";
 import { MicIcon, Stars } from "@/components/ui";
 import { useSpeech } from "@/components/useSpeech";
-import { MILANO, MOODS, PRICES, TYPES, TYPE_COLORS, MOOD_COLOR, hasGoogle } from "@/lib/config";
+import { MILANO, MOODS, PRICES, TIPS, TIP_COLOR, TYPES, TYPE_COLORS, MOOD_COLOR, hasGoogle } from "@/lib/config";
 import { nearbyPlaces, searchPlaces, type PlaceHit } from "@/lib/google";
 import { parseDictation } from "@/lib/parse";
 import { compressImage } from "@/lib/photos";
@@ -362,6 +362,17 @@ export default function AddPage() {
           <div className="tags" style={{ gap: 8 }}>
             {MOODS.map((m) => (
               <button key={m} type="button" aria-pressed={form.moods.includes(m)} className="pill" onClick={() => set({ moods: toggle(form.moods, m) })} style={form.moods.includes(m) ? { background: MOOD_COLOR } : undefined}>
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="field">
+          <span className="label">Tips</span>
+          <div className="tags" style={{ gap: 8 }}>
+            {TIPS.map((m) => (
+              <button key={m} type="button" aria-pressed={form.moods.includes(m)} className="pill" onClick={() => set({ moods: toggle(form.moods, m) })} style={form.moods.includes(m) ? { background: TIP_COLOR } : undefined}>
                 {m}
               </button>
             ))}
