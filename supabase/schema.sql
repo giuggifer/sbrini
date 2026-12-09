@@ -86,3 +86,9 @@ insert into storage.buckets (id, name, public) values ('photos', 'photos', true)
 drop policy if exists "carico foto" on storage.objects;
 create policy "carico foto" on storage.objects for insert to authenticated
   with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Permessi per l'API: i progetti nuovi non li danno da soli
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.restaurants to authenticated;
+grant select, insert, update, delete on public.entries to authenticated;
