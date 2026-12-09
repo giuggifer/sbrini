@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useData } from "@/components/DataProvider";
 import { FilterBar } from "@/components/FilterBar";
 import { Logo } from "@/components/Logo";
+import { SbIcon } from "@/components/icons";
 import { MapView } from "@/components/maps/MapView";
 import { Cover } from "@/components/Photo";
 import { MicIcon, MoodTag, TabBar, TypeTag, priceLabel } from "@/components/ui";
@@ -51,9 +52,7 @@ export default function MapPage() {
         </div>
         <div style={{ display: "flex", gap: 8, pointerEvents: "auto" }}>
           <label style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, height: 50, padding: "0 18px", borderRadius: 999, background: "var(--paper)", border: "2px solid var(--ink)" }}>
-            <span aria-hidden="true" style={{ fontSize: 22, fontWeight: 600 }}>
-              ⌕
-            </span>
+            <SbIcon name="search" size={24} stroke="var(--ink)" />
             <input
               type="search"
               aria-label="Cerca"

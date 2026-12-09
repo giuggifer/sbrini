@@ -259,7 +259,7 @@ export default function AddPage() {
             onClick={speech.listening ? speech.stop : speech.start}
             style={{ flex: "none", width: 64, height: 64, borderRadius: "50%", border: 0, background: speech.listening ? "var(--pink)" : "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 6px rgba(17,17,17,0.15)" }}
           >
-            <MicIcon size={28} color={speech.listening ? "#111" : "#fff"} />
+            <MicIcon size={30} color={speech.listening ? "#111" : "#FFFCF5"} fill="#FFB3C1" />
           </button>
           <p style={{ margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.35 }}>
             {!speech.supported
