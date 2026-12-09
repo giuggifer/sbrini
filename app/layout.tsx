@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Sbrini",
   description: "La mappa dei tuoi ristoranti",
   appleWebApp: { capable: true, title: "Sbrini", statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }], apple: "/apple-icon.png" },
 };
 
 export const viewport: Viewport = {

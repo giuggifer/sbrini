@@ -94,7 +94,7 @@ export default function ListPage() {
                 <span className="rank" style={{ background: totry ? "var(--blush)" : colorFor(v.types) }} aria-hidden={!ranked}>
                   {ranked ? i + 1 : totry ? "♥" : "·"}
                 </span>
-                <Cover r={v} size={60} />
+                <Cover r={v} size={60} google />
                 <div className="main">
                   <div className="name">{v.name}</div>
                   <div className="sub">
