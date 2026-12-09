@@ -50,7 +50,7 @@ export default function MapPage() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", pointerEvents: "auto" }}>
           <Logo size={32} />
           <Link href="/profilo" aria-label="Il tuo profilo" style={{ borderRadius: "50%" }}>
-            <Avatar profile={me} name={user?.name} size={44} />
+            <Avatar profile={me} name={user?.name} size={44} bg="#F2133C" fg="var(--ink)" />
           </Link>
         </div>
         <div style={{ display: "flex", gap: 8, pointerEvents: "auto" }}>
@@ -70,9 +70,9 @@ export default function MapPage() {
               type="button"
               aria-label={speech.listening ? "Ferma dettatura" : "Cerca a voce"}
               onClick={speech.listening ? speech.stop : speech.start}
-              style={{ width: 50, height: 50, borderRadius: "50%", background: speech.listening ? "var(--ink)" : "#F2133C", border: "2px solid var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}
+              style={{ width: 50, height: 50, borderRadius: "50%", background: speech.listening ? "#F2133C" : "var(--ink)", border: "2px solid var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}
             >
-              <MicIcon color={speech.listening ? "#F2133C" : "#111"} />
+              <MicIcon color={speech.listening ? "#111" : "#FFFCF5"} fill="#FFB3C1" />
             </button>
           )}
         </div>

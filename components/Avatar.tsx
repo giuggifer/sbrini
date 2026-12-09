@@ -3,7 +3,7 @@
 import type { Profile } from "@/lib/social";
 
 /** Round avatar: the first profile photo, else the initial on black. */
-export function Avatar({ profile, name, size = 44 }: { profile?: Profile; name?: string; size?: number }) {
+export function Avatar({ profile, name, size = 44, bg = "var(--ink)", fg = "var(--paper)" }: { profile?: Profile; name?: string; size?: number; bg?: string; fg?: string }) {
   const photo = profile?.photos?.[0];
   const label = profile?.name ?? name ?? "?";
   return (
@@ -14,15 +14,15 @@ export function Avatar({ profile, name, size = 44 }: { profile?: Profile; name?:
         height: size,
         flex: "none",
         borderRadius: "50%",
-        background: "var(--ink)",
-        color: "var(--paper)",
+        background: bg,
+        color: fg,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         fontSize: size * 0.4,
         fontWeight: 800,
         overflow: "hidden",
-        border: photo ? "2px solid var(--ink)" : undefined,
+        border: "2px solid var(--ink)",
       }}
     >
       {photo ? (
